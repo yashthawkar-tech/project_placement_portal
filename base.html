@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Placement & Higher Studies Portal
+        {% endblock %}
+    </title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1d4ed8",
+                        secondary: "#0f172a",
+                        accent: "#facc15"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+
+        <div class="max-w-7xl mx-auto px-4">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- LOGO -->
+                <a
+                    href="{{ url_for('home') }}"
+                    class="flex items-center gap-3"
+                >
+
+                    <div class="w-12 h-12 bg-blue-700 rounded-xl
+                                flex items-center justify-center
+                                text-white font-bold text-xl">
+
+                        GPS
+
+                    </div>
+
+                    <div>
+
+                        <h1 class="text-lg md:text-xl font-bold
+                                   text-slate-900">
+
+                            Electronics & Telecommunication
+
+                        </h1>
+
+                        <p class="text-xs text-slate-500">
+
+                            Engineering Department
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+                <!-- DESKTOP NAVIGATION -->
+                <div class="hidden md:flex items-center gap-7">
+
+                    <a
+                        href="{{ url_for('home') }}"
+                        class="nav-link"
+                    >
+                        Home
+                    </a>
+
+                    <!-- STUDENT CORNER -->
+                    <div class="relative group">
+
+                        <button class="nav-link flex items-center gap-2">
+
+                            Student Corner
+
+                            <span>⌄</span>
+
+                        </button>
+
+                        <div class="dropdown-menu">
+
+                            <a href="{{ url_for('placement_details') }}">
+                                Placement Details
+                            </a>
+
+                            <a href="{{ url_for('success_story') }}">
+                                Share Success Story
+                            </a>
+
+                            <a href="{{ url_for('stories') }}">
+                                Alumni Success Stories
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ATTENDANCE -->
+                    <div class="relative group">
+
+                        <button class="nav-link flex items-center gap-2">
+
+                            Attendance
+
+                            <span>⌄</span>
+
+                        </button>
+
+                        <div class="dropdown-menu">
+
+                            <a href="#">
+                                Mark Attendance
+                            </a>
+
+                            <a href="#">
+                                Attendance Reports
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <a href="#" class="nav-link">
+                        Schedule
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        Newsletter
+                    </a>
+
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button
+                    id="menuButton"
+                    class="md:hidden text-3xl text-slate-700"
+                    aria-label="Open navigation menu"
+                >
+
+                    ☰
+
+                </button>
+
+            </div>
+
+            <!-- MOBILE NAVIGATION -->
+            <div
+                id="mobileMenu"
+                class="hidden md:hidden pb-5 space-y-3"
+            >
+
+                <a href="{{ url_for('home') }}"
+                   class="mobile-link">
+                    Home
+                </a>
+
+                <a href="{{ url_for('placement_details') }}"
+                   class="mobile-link">
+                    Placement Details
+                </a>
+
+                <a href="{{ url_for('success_story') }}"
+                   class="mobile-link">
+                    Share Success Story
+                </a>
+
+                <a href="{{ url_for('stories') }}"
+                   class="mobile-link">
+                    Alumni Success Stories
+                </a>
+
+                <a href="#" class="mobile-link">
+                    Schedule
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- FLASH MESSAGES -->
+    <div class="max-w-7xl mx-auto px-4 mt-5">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="
+                        p-4 rounded-xl mb-3 font-medium
+                        {% if category == 'success' %}
+                            bg-green-100 text-green-800
+                        {% else %}
+                            bg-red-100 text-red-800
+                        {% endif %}
+                    ">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="min-h-screen">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-white mt-16">
+
+        <div class="max-w-7xl mx-auto px-4 py-12">
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+                <!-- ABOUT -->
+                <div>
+
+                    <h2 class="text-xl font-bold mb-4">
+
+                        Placement Portal
+
+                    </h2>
+
+                    <p class="text-slate-400 leading-7">
+
+                        Electronics & Telecommunication
+                        Engineering Department.
+
+                        Connecting students with career
+                        opportunities and higher education.
+
+                    </p>
+
+                </div>
+
+                <!-- QUICK LINKS -->
+                <div>
+
+                    <h2 class="text-lg font-bold mb-4">
+
+                        Quick Links
+
+                    </h2>
+
+                    <div class="space-y-3 text-slate-400">
+
+                        <a
+                            href="{{ url_for('placement_details') }}"
+                            class="footer-link"
+                        >
+                            Placement Details
+                        </a>
+
+                        <a
+                            href="{{ url_for('stories') }}"
+                            class="footer-link"
+                        >
+                            Success Stories
+                        </a>
+
+                        <a
+                            href="{{ url_for('admin_login') }}"
+                            class="footer-link"
+                        >
+                            Admin Login
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT -->
+                <div>
+
+                    <h2 class="text-lg font-bold mb-4">
+
+                        Department
+
+                    </h2>
+
+                    <p class="text-slate-400 leading-7">
+
+                        Government Polytechnic Sakoli
+
+                        <br>
+
+                        Electronics & Telecommunication
+                        Engineering
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="border-t border-slate-800 mt-10 pt-6
+                        text-center text-slate-500 text-sm">
+
+                © {{ current_year if current_year else 2026 }}
+
+                Placement & Higher Studies Portal.
+
+                All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- MOBILE MENU SCRIPT -->
+    <script>
+
+        const menuButton =
+            document.getElementById("menuButton");
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+        menuButton.addEventListener("click", function () {
+
+            mobileMenu.classList.toggle("hidden");
+
+        });
+
+    </script>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

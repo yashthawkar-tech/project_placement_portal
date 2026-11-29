@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}Placement & Higher Studies Portal{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-950 via-blue-800 to-indigo-700 text-white shadow-2xl">
+
+    <div class="absolute inset-0 opacity-20">
+        <div class="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-yellow-400 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-blue-400 blur-3xl"></div>
+    </div>
+
+    <div class="relative grid gap-10 p-8 md:grid-cols-2 md:p-14">
+
+        <div class="flex flex-col justify-center">
+
+            <span class="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
+                🎓 Government Polytechnic Sakoli
+            </span>
+
+            <h1 class="mb-6 text-4xl font-extrabold leading-tight md:text-5xl">
+                Placement &
+                <span class="text-yellow-400">Higher Studies</span>
+                Portal
+            </h1>
+
+            <p class="mb-8 max-w-xl text-lg leading-8 text-blue-100">
+                A dedicated platform for students to share their placement
+                achievements, higher education details and career success
+                stories with the department.
+            </p>
+
+            <div class="flex flex-wrap gap-4">
+
+                <a href="{{ url_for('placement_details') }}"
+                   class="rounded-xl bg-yellow-400 px-6 py-3 font-bold text-blue-950 shadow-lg transition hover:-translate-y-1 hover:bg-yellow-300">
+                    Submit Placement Details →
+                </a>
+
+                <a href="{{ url_for('success_story') }}"
+                   class="rounded-xl border border-white/30 px-6 py-3 font-semibold transition hover:bg-white/10">
+                    View Success Stories
+                </a>
+                <a href="{{ url_for('stories') }}">
+    View Success Stories
+</a>
+            </div>
+
+        </div>
+
+        <!-- Hero Illustration -->
+        <div class="flex items-center justify-center">
+
+            <div class="relative w-full max-w-md">
+
+                <div class="rounded-3xl border border-white/20 bg-white/10 p-6 shadow-xl backdrop-blur-xl">
+
+                    <div class="mb-6 flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-blue-200">
+                                Department
+                            </p>
+                            <h2 class="text-xl font-bold">
+                                Electronics & Telecommunication
+                            </h2>
+                        </div>
+
+                        <div class="rounded-2xl bg-yellow-400 p-4 text-2xl">
+                            🚀
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+
+                        <div class="rounded-xl bg-white/10 p-4">
+                            <p class="text-sm text-blue-200">
+                                Your Career
+                            </p>
+                            <p class="text-2xl font-bold">
+                                Your Future Starts Here
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+
+                            <div class="rounded-xl bg-white/10 p-4">
+                                <p class="text-3xl font-extrabold text-yellow-400">
+                                    💼
+                                </p>
+                                <p class="mt-2 font-semibold">
+                                    Placement
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-white/10 p-4">
+                                <p class="text-3xl font-extrabold text-yellow-400">
+                                    🎓
+                                </p>
+                                <p class="mt-2 font-semibold">
+                                    Higher Studies
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Statistics Section -->
+<section class="mt-10">
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">
+            Placement Overview
+        </h2>
+
+        <p class="mt-2 text-gray-500">
+            Department placement and higher education statistics
+        </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+
+        <!-- Total Students -->
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+            <div class="mb-4 flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-500">
+                    Total Students
+                </span>
+
+                <span class="rounded-xl bg-blue-100 p-3 text-xl">
+                    👨‍🎓
+                </span>
+            </div>
+
+            <h3 class="text-3xl font-extrabold text-gray-900">
+                {{ total_students }}
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Registered students
+            </p>
+
+        </div>
+
+
+        <!-- Placed Students -->
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+            <div class="mb-4 flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-500">
+                    Placed Students
+                </span>
+
+                <span class="rounded-xl bg-green-100 p-3 text-xl">
+                    💼
+                </span>
+            </div>
+
+            <h3 class="text-3xl font-extrabold text-green-600">
+                {{ placed_students }}
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Students placed in industry
+            </p>
+
+        </div>
+
+
+        <!-- Higher Studies -->
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+            <div class="mb-4 flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-500">
+                    Higher Studies
+                </span>
+
+                <span class="rounded-xl bg-purple-100 p-3 text-xl">
+                    📚
+                </span>
+            </div>
+
+            <h3 class="text-3xl font-extrabold text-purple-600">
+                {{ higher_studies }}
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Students pursuing further education
+            </p>
+
+        </div>
+
+
+        <!-- Success Stories -->
+        <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+            <div class="mb-4 flex items-center justify-between">
+                <span class="text-sm font-medium text-gray-500">
+                    Success Stories
+                </span>
+
+                <span class="rounded-xl bg-yellow-100 p-3 text-xl">
+                    ⭐
+                </span>
+            </div>
+
+            <h3 class="text-3xl font-extrabold text-yellow-600">
+                {{ total_stories }}
+            </h3>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Published alumni stories
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Quick Actions -->
+<section class="mt-12">
+
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-900">
+            Student Corner
+        </h2>
+
+        <p class="mt-2 text-gray-500">
+            Explore opportunities and update your career information
+        </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+
+        <!-- Placement Details -->
+        <a href="{{ url_for('placement_details') }}"
+           class="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl">
+
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-3xl transition group-hover:bg-blue-600">
+                <span class="group-hover:scale-110">💼</span>
+            </div>
+
+            <h3 class="mb-3 text-xl font-bold text-gray-900">
+                Placement Details
+            </h3>
+
+            <p class="mb-5 text-sm leading-6 text-gray-500">
+                Share your company name, job role, package and placement
+                information with the department.
+            </p>
+
+            <span class="font-semibold text-blue-600">
+                Submit Details →
+            </span>
+
+        </a>
+
+
+        <!-- Higher Studies -->
+        <a href="{{ url_for('placement_details') }}"
+           class="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-purple-200 hover:shadow-xl">
+
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 text-3xl transition group-hover:bg-purple-600">
+                🎓
+            </div>
+
+            <h3 class="mb-3 text-xl font-bold text-gray-900">
+                Higher Studies
+            </h3>
+
+            <p class="mb-5 text-sm leading-6 text-gray-500">
+                Update your admission details, university, course and
+                future academic plans.
+            </p>
+
+            <span class="font-semibold text-purple-600">
+                Update Education →
+            </span>
+
+        </a>
+
+
+        <!-- Success Stories -->
+        <a href="{{ url_for('success_story') }}"
+           class="group rounded-2xl border border-gray-100 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-yellow-200 hover:shadow-xl">
+
+            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-yellow-100 text-3xl transition group-hover:bg-yellow-400">
+                ⭐
+            </div>
+
+            <h3 class="mb-3 text-xl font-bold text-gray-900">
+                Alumni Success Stories
+            </h3>
+
+            <p class="mb-5 text-sm leading-6 text-gray-500">
+                Inspire your juniors by sharing your professional
+                and academic journey.
+            </p>
+
+            <span class="font-semibold text-yellow-600">
+                Share Your Story →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Important Information -->
+<section class="mt-12 rounded-2xl border border-blue-100 bg-blue-50 p-6 md:p-8">
+
+    <div class="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+
+        <div>
+            <h2 class="text-xl font-bold text-blue-950">
+                Important Information
+            </h2>
+
+            <p class="mt-2 max-w-2xl text-sm leading-6 text-blue-800">
+                Students are requested to submit accurate placement
+                and higher studies information. If you have already
+                submitted your details, you can update your existing
+                record using the same enrollment number.
+            </p>
+        </div>
+
+        <a href="{{ url_for('placement_details') }}"
+           class="whitespace-nowrap rounded-xl bg-blue-700 px-6 py-3 text-center font-semibold text-white transition hover:bg-blue-800">
+            Update My Details
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Alumni Success Stories -->
+<section class="mt-12">
+
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+
+        <div>
+            <h2 class="text-2xl font-bold text-gray-900">
+                Published Alumni Success Stories
+            </h2>
+
+            <p class="mt-2 text-gray-500">
+                Inspiring journeys from our graduates
+            </p>
+        </div>
+
+        <a href="{{ url_for('success_story') }}"
+           class="font-semibold text-blue-600 hover:text-blue-800">
+            View All Stories →
+        </a>
+
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+
+        {% for story in stories %}
+
+        <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-lg">
+
+            {% if story.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/' + story.photo) }}"
+                 alt="{{ story.name }}"
+                 class="h-56 w-full object-cover">
+
+            {% else %}
+
+            <div class="flex h-56 items-center justify-center bg-gradient-to-br from-blue-100 to-indigo-100 text-6xl">
+                🎓
+            </div>
+
+            {% endif %}
+
+            <div class="p-6">
+
+                <div class="mb-4 flex items-center justify-between">
+
+                    <span class="rounded-full bg-yellow-100 px-4 py-2 text-sm font-bold text-yellow-800">
+                        Batch {{ story.passout_year }}
+                    </span>
+
+                    <span class="text-sm text-gray-400">
+                        Alumni
+                    </span>
+
+                </div>
+
+                <h3 class="mb-2 text-xl font-bold text-gray-900">
+                    {{ story.title }}
+                </h3>
+
+                <p class="mb-2 font-semibold text-blue-700">
+                    {{ story.name }}
+                </p>
+
+                <p class="mb-4 text-sm leading-6 text-gray-500">
+                    {{ story.description[:180] }}...
+                </p>
+
+                <a href="{{ url_for('success_story') }}"
+                   class="font-semibold text-blue-600 hover:underline">
+                    Read Story →
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="col-span-full rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">
+
+            <div class="mb-4 text-5xl">
+                🌟
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800">
+                Success Stories Coming Soon
+            </h3>
+
+            <p class="mt-2 text-gray-500">
+                Alumni stories will appear here once published.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
